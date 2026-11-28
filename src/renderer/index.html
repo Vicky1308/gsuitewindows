@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' https: data:; style-src 'self'; script-src 'self'" />
+  <title>Google Suite</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header id="topbar">
+    <div id="menu-slot">
+      <button id="btn-sidebar" class="icon-btn" title="Toggle sidebar (Ctrl+\)" aria-label="Toggle sidebar">
+        <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+      </button>
+    </div>
+
+    <div id="app-identity">
+      <span id="app-icon"></span>
+      <span id="app-name">Google Suite</span>
+    </div>
+
+    <div class="topbar-spacer"></div>
+
+    <div class="nav">
+      <button id="btn-back" class="icon-btn" title="Back (Alt+←)" disabled>
+        <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </button>
+      <button id="btn-forward" class="icon-btn" title="Forward (Alt+→)" disabled>
+        <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+      </button>
+      <button id="btn-reload" class="icon-btn" title="Reload (Ctrl+R)">
+        <svg class="i-reload" viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A5.99 5.99 0 0 1 12 18a6 6 0 1 1 0-12c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+        <svg class="i-stop" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
+      <button id="btn-home" class="icon-btn" title="Home">
+        <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </button>
+    </div>
+
+    <div id="progress"></div>
+  </header>
+
+  <nav id="sidebar">
+    <div id="service-list"></div>
+    <div class="sidebar-bottom">
+      <button id="btn-sidebar-expand" class="side-btn" title="Show or hide app labels">
+        <svg class="i-expand" viewBox="0 0 24 24"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+        <svg class="i-shrink" viewBox="0 0 24 24"><path d="M15.41 16.59 10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z"/></svg>
+        <span class="side-label">Compact sidebar</span>
+      </button>
+      <button id="btn-settings" class="side-btn" title="Settings">
+        <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+        <span class="side-label">Settings</span>
+      </button>
+    </div>
+  </nav>
+
+  <main id="content">
+    <section id="error-panel" hidden>
+      <div class="card">
+        <div class="err-icon">!</div>
+        <h2 id="err-title">Couldn't connect</h2>
+        <p id="err-desc"></p>
+        <div class="row">
+          <button id="err-retry" class="primary">Try again</button>
+          <button id="err-home">Reload app</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="settings-panel" hidden>
+      <div class="settings">
+        <div class="settings-head">
+          <h1>Settings</h1>
+          <button id="settings-close" class="icon-btn" title="Close">
+            <svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+          </button>
+        </div>
+
+        <h2>Apps in sidebar</h2>
+        <p class="hint">Toggle which Google services appear, and reorder them. One Google sign-in is shared by every app.</p>
+        <ul id="service-settings"></ul>
+
+        <h2>Add a custom app</h2>
+        <p class="hint">Any HTTPS address, e.g. a Google Site, Looker Studio or Google Classroom.</p>
+        <form id="custom-form" class="row">
+          <input id="custom-name" placeholder="Name (e.g. Classroom)" required maxlength="40" />
+          <input id="custom-url" placeholder="https://classroom.google.com/" required type="url" pattern="https://.*" />
+          <button class="primary" type="submit">Add</button>
+        </form>
+
+        <h2>Behaviour</h2>
+        <label class="toggle"><input type="checkbox" id="opt-tray" /> Keep running in the system tray when the window is closed</label>
+        <label class="toggle"><input type="checkbox" id="opt-restore" /> Reopen each app where I left off</label>
+
+        <h2>Account data</h2>
+        <button id="btn-clear" class="danger">Sign out &amp; clear all data</button>
+
+        <h2>Keyboard shortcuts</h2>
+        <table class="keys">
+          <tr><td>Ctrl + \</td><td>Collapse or show sidebar</td></tr>
+          <tr><td>Ctrl + 1…8</td><td>Switch to app 1…8 (Ctrl + 9 = last)</td></tr>
+          <tr><td>Ctrl + Tab / Ctrl + Shift + Tab</td><td>Next / previous app</td></tr>
+          <tr><td>Alt + ← / →</td><td>Back / forward</td></tr>
+          <tr><td>Ctrl + R / F5</td><td>Reload</td></tr>
+          <tr><td>Ctrl + = / − / 0</td><td>Zoom in / out / reset (remembered per app)</td></tr>
+          <tr><td>F11 · F12</td><td>Full screen · Developer tools</td></tr>
+        </table>
+        <p class="hint">Right-click an app icon in the sidebar to reload, unload or hide it.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

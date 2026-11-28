@@ -1,0 +1,51 @@
+{
+  "name": "google-suite-desktop",
+  "productName": "Google Suite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Standalone desktop shell for all Google services (architecture modeled on ytmdesktop)",
+  "author": "Google Suite Desktop",
+  "main": "src/main/main.js",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "start": "electron .",
+    "start-menu": "electron scripts/start-menu.js",
+    "start-menu:remove": "electron scripts/start-menu.js --remove",
+    "dist": "electron-builder --win nsis",
+    "check": "node --check src/main/main.js && node --check src/main/services.js && node --check src/main/preload.js && node --check src/renderer/app.js && node --check scripts/start-menu.js"
+  },
+  "build": {
+    "appId": "com.googlesuite.desktop",
+    "productName": "Google Suite",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/app.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Google Suite"
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^26.18.0"
+  }
+}
